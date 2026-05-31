@@ -1,0 +1,756 @@
+
+const GODDESS_DATA = {
+  Афродіта: {
+    color: "#C2185B",
+    light: "#FCE4EC",
+    description: "Богиня кохання, краси та пристрасті",
+    gift: "Здатність любити безумовно та приймати себе",
+    shadow: "Залежність від схвалення, ревнощі, поверховість",
+    affirmation: "Я достатня. Моя краса — це моя сила.",
+    question: "Де у своєму житті ти блокуєш потік кохання?",
+    practice: "Встань перед дзеркалом та скажи собі три компліменти"
+  },
+  Афіна: {
+    color: "#1565C0",
+    light: "#E3F2FD",
+    description: "Богиня мудрості, стратегії та ремесел",
+    gift: "Чіткість мислення, стратегічне бачення",
+    shadow: "Холодність, відрив від почуттів, перфекціонізм",
+    affirmation: "Моя мудрість — мій щит і меч.",
+    question: "Що твій розум знає, але серце ще не прийняло?",
+    practice: "Запиши план своєї мрії — крок за кроком"
+  },
+  Артеміда: {
+    color: "#2E7D32",
+    light: "#E8F5E9",
+    description: "Богиня полювання, природи та незалежності",
+    gift: "Самодостатність, зв'язок з природою, свобода",
+    shadow: "Відчуження, надмірна незалежність, страх близькості",
+    affirmation: "Я вільна. Я слідую своєму шляху.",
+    question: "Від чого ти тікаєш замість того, щоб зустрітися?",
+    practice: "Проведи 20 хвилин наодинці в природі без телефону"
+  },
+  Деметра: {
+    color: "#E65100",
+    light: "#FFF3E0",
+    description: "Богиня родючості, материнства та врожаю",
+    gift: "Турбота, живлення, здатність давати та отримувати",
+    shadow: "Надмірна опіка, самопожертва, контроль через турботу",
+    affirmation: "Я даю з любові, не зі страху.",
+    question: "Чи вмієш ти приймати турботу так само легко, як давати її?",
+    practice: "Зроби щось добре для себе, як для найдорожчої людини"
+  },
+  Гестія: {
+    color: "#6A1B9A",
+    light: "#F3E5F5",
+    description: "Богиня домашнього вогнища, центру та медитації",
+    gift: "Внутрішній спокій, присутність, священний простір",
+    shadow: "Відхід від світу, пасивність, уникання конфліктів",
+    affirmation: "Мій внутрішній вогонь завжди горить.",
+    question: "Де твій священний простір? Чи є він у твоєму житті?",
+    practice: "Запали свічку та посиди в тиші 10 хвилин"
+  },
+  Гера: {
+    color: "#4527A0",
+    light: "#EDE7F6",
+    description: "Богиня шлюбу, партнерства та царської влади",
+    gift: "Відданість, лідерство, здатність будувати союзи",
+    shadow: "Ревнощі, помста, визначення себе через стосунки",
+    affirmation: "Я цінна сама по собі, поза будь-якими стосунками.",
+    question: "Яким є твоє справжнє бачення партнерства?",
+    practice: "Визнач три свої цінності у стосунках"
+  },
+  Персефона: {
+    color: "#00695C",
+    light: "#E0F2F1",
+    description: "Богиня підземного світу, переходу та відродження",
+    gift: "Трансформація, здатність до перероджень, посередництво",
+    shadow: "Жертовність, страх глибини, залежність",
+    affirmation: "Кожна темрява веде до нового світла.",
+    question: "Яку частину себе ти ховаєш у тіні?",
+    practice: "Напиши листа своїй тіні — тій частині, яку ти не приймаєш"
+  }
+};
+
+const CELLS = [
+  { id: 1, name: "Пробудження", goddess: "Персефона", question: "Що приносить тебе сюди сьогодні?", ring: 0 },
+  { id: 2, name: "Коріння", goddess: "Деметра", question: "Звідки ти черпаєш силу?", ring: 0 },
+  { id: 3, name: "Перший крок", goddess: "Артеміда", question: "Що ти обираєш прямо зараз?", ring: 0 },
+  { id: 4, name: "Тіло", goddess: "Афродіта", question: "Як ти ставишся до свого тіла?", ring: 0 },
+  { id: 5, name: "Голос", goddess: "Афіна", question: "Що ти хочеш сказати світу?", ring: 0 },
+  { id: 6, name: "Кордони", goddess: "Артеміда", question: "Де закінчуєшся ти і починається інший?", ring: 0 },
+  { id: 7, name: "Стосунки", goddess: "Гера", question: "Кого ти впускаєш у своє серце?", ring: 0 },
+  { id: 8, name: "Материнство", goddess: "Деметра", question: "Кого або що ти виношуєш?", ring: 0 },
+  { id: 9, name: "Мрія", goddess: "Артеміда", question: "Яка мрія кличе тебе?", ring: 1 },
+  { id: 10, name: "Страх", goddess: "Персефона", question: "Чого ти найбільше боїшся втратити?", ring: 1 },
+  { id: 11, name: "Сила", goddess: "Афіна", question: "В чому твоя справжня сила?", ring: 1 },
+  { id: 12, name: "Краса", goddess: "Афродіта", question: "Що ти вважаєш прекрасним у собі?", ring: 1 },
+  { id: 13, name: "Дім", goddess: "Гестія", question: "Де ти почуваєшся вдома?", ring: 1 },
+  { id: 14, name: "Влада", goddess: "Гера", question: "Як ти використовуєш свою владу?", ring: 1 },
+  { id: 15, name: "Тінь", goddess: "Персефона", question: "Яку тінь ти несеш?", ring: 1 },
+  { id: 16, name: "Зцілення", goddess: "Деметра", question: "Що потребує зцілення?", ring: 1 },
+  { id: 17, name: "Творчість", goddess: "Афродіта", question: "Як ти виражаєш себе творчо?", ring: 1 },
+  { id: 18, name: "Служіння", goddess: "Гестія", question: "Чому ти служиш у цьому житті?", ring: 1 },
+  { id: 19, name: "Прощення", goddess: "Персефона", question: "Кого ти готова пробачити?", ring: 1 },
+  { id: 20, name: "Радість", goddess: "Афродіта", question: "Що наповнює тебе справжньою радістю?", ring: 1 },
+  { id: 21, name: "Істина", goddess: "Афіна", question: "Яку правду ти знаєш, але боїшся визнати?", ring: 2 },
+  { id: 22, name: "Довіра", goddess: "Гера", question: "Кому або чому ти довіряєш безумовно?", ring: 2 },
+  { id: 23, name: "Жертва", goddess: "Деметра", question: "Від чого ти готова відмовитися заради росту?", ring: 2 },
+  { id: 24, name: "Сакральне", goddess: "Гестія", question: "Що для тебе свято?", ring: 2 },
+  { id: 25, name: "Пристрасть", goddess: "Афродіта", question: "Що запалює твій вогонь?", ring: 2 },
+  { id: 26, name: "Незалежність", goddess: "Артеміда", question: "В чому ти по-справжньому вільна?", ring: 2 },
+  { id: 27, name: "Мудрість", goddess: "Афіна", question: "Яку мудрість ти здобула через біль?", ring: 2 },
+  { id: 28, name: "Цикли", goddess: "Персефона", question: "Який цикл зараз завершується у твоєму житті?", ring: 2 },
+  { id: 29, name: "Союз", goddess: "Гера", question: "Які союзи тебе підтримують?", ring: 2 },
+  { id: 30, name: "Земля", goddess: "Деметра", question: "Як ти зв'язана з землею та тілом?", ring: 2 },
+  { id: 31, name: "Тиша", goddess: "Гестія", question: "Чого ти чуєш у тиші?", ring: 3 },
+  { id: 32, name: "Архетип", goddess: "Афіна", question: "Який архетип найбільше резонує з тобою зараз?", ring: 3 },
+  { id: 33, name: "Ритуал", goddess: "Гестія", question: "Які ритуали наповнюють твоє життя смислом?", ring: 3 },
+  { id: 34, name: "Тіло-душа", goddess: "Афродіта", question: "Як тіло говорить з твоєю душею?", ring: 3 },
+  { id: 35, name: "Перетворення", goddess: "Персефона", question: "Що в тобі готове змінитися?", ring: 3 },
+  { id: 36, name: "Дар", goddess: "Артеміда", question: "Який твій унікальний дар світу?", ring: 3 },
+  { id: 37, name: "Інтеграція", goddess: "Афіна", question: "Що тобі треба інтегрувати, аби стати цілою?", ring: 3 },
+  { id: 38, name: "Любов", goddess: "Афродіта", question: "Як виглядає любов до себе у твоєму житті?", ring: 3 },
+  { id: 39, name: "Спадщина", goddess: "Гера", question: "Яку спадщину ти залишаєш?", ring: 3 },
+  { id: 40, name: "Відновлення", goddess: "Деметра", question: "Звідки ти відновлюєш енергію?", ring: 3 },
+  { id: 41, name: "Внутрішня богиня", goddess: "Персефона", question: "Яка богиня живе всередині тебе?", ring: 4 },
+  { id: 42, name: "Воля", goddess: "Афіна", question: "Що ти вибираєш свідомо?", ring: 4 },
+  { id: 43, name: "Вдячність", goddess: "Гестія", question: "За що ти вдячна прямо зараз?", ring: 4 },
+  { id: 44, name: "Єдність", goddess: "Гера", question: "Де ти відчуваєш глибоку єдність?", ring: 4 },
+  { id: 45, name: "Розквіт", goddess: "Афродіта", question: "Яким є твій повний розквіт?", ring: 4 },
+  { id: 46, name: "Ціль", goddess: "Артеміда", question: "Яка твоя найглибша ціль?", ring: 4 },
+  { id: 47, name: "Світло", goddess: "Деметра", question: "Яке світло ти несеш у світ?", ring: 4 },
+  { id: 48, name: "Перехід", goddess: "Персефона", question: "Через який поріг ти готова перейти?", ring: 4 },
+  { id: 49, name: "✨ Посвята Богині", goddess: "Афіна", question: "Ти пройшла шлях. Хто ти тепер?", ring: 5 }
+];
+
+const PIECE_COLORS = {
+  "золотий": "#F4C430",
+  "бірюзовий": "#00CED1",
+  "фіолетовий": "#9B59B6",
+  "рожевий": "#FF69B4",
+  "смарагдовий": "#50C878",
+  "білий": "#F0F0F0",
+  "срібний": "#C0C0C0",
+  "кораловий": "#FF6B6B"
+};
+
+// Spiral positions for the board
+function getSpiralPositions(cx, cy, rings) {
+  const positions = [];
+  const ringDefs = [
+    { r: 240, count: 8, startAngle: -90 },
+    { r: 195, count: 12, startAngle: -90 },
+    { r: 150, count: 10, startAngle: -90 },
+    { r: 108, count: 8, startAngle: -90 },
+    { r: 66, count: 8, startAngle: -90 },
+    { r: 28, count: 1, startAngle: 0 }
+  ];
+  
+  let cellId = 1;
+  for (let ring = 0; ring < ringDefs.length; ring++) {
+    const { r, count, startAngle } = ringDefs[ring];
+    for (let i = 0; i < count; i++) {
+      const angle = (startAngle + (360 / count) * i) * (Math.PI / 180);
+      positions.push({
+        id: cellId,
+        x: cx + r * Math.cos(angle),
+        y: cy + r * Math.sin(angle),
+        ring
+      });
+      cellId++;
+      if (cellId > 49) break;
+    }
+    if (cellId > 49) break;
+  }
+  return positions;
+}
+
+const RING_COLORS = [
+  { fill: "#8B4513", stroke: "#A0522D", name: "Червона земля" },
+  { fill: "#2F4F4F", stroke: "#3D6B6B", name: "Темний ліс" },
+  { fill: "#4B0082", stroke: "#6A0DAD", name: "Глибокий фіолет" },
+  { fill: "#1B4F72", stroke: "#2874A6", name: "Темна вода" },
+  { fill: "#7D6608", stroke: "#B8860B", name: "Давнє золото" },
+  { fill: "#7B241C", stroke: "#A93226", name: "Рубін" }
+];
+
+export default function GoddessGame() {
+  const [screen, setScreen] = useState("setup");
+  const [players, setPlayers] = useState([]);
+  const [newPlayerName, setNewPlayerName] = useState("");
+  const [newPlayerColor, setNewPlayerColor] = useState("золотий");
+  const [currentPlayer, setCurrentPlayer] = useState(0);
+  const [diceValue, setDiceValue] = useState(null);
+  const [rolling, setRolling] = useState(false);
+  const [modalCell, setModalCell] = useState(null);
+  const [activeCell, setActiveCell] = useState(null);
+  const [log, setLog] = useState([]);
+  const [celebration, setCelebration] = useState(false);
+  const [particles, setParticles] = useState([]);
+  const canvasRef = useRef(null);
+  const animRef = useRef(null);
+  
+  const cx = 290, cy = 290;
+  const spiralPos = getSpiralPositions(cx, cy, 6);
+
+  // Particle system for magic effects
+  useEffect(() => {
+    if (screen !== "game") return;
+    const interval = setInterval(() => {
+      setParticles(prev => {
+        const now = Date.now();
+        const filtered = prev.filter(p => now - p.born < 3000);
+        if (Math.random() > 0.7 && filtered.length < 30) {
+          filtered.push({
+            id: now + Math.random(),
+            born: now,
+            x: Math.random() * 580,
+            y: Math.random() * 580,
+            size: Math.random() * 4 + 1,
+            color: ["#FFD700","#C8A2C8","#DDA0DD","#E6B8E6","#FFE4B5"][Math.floor(Math.random()*5)],
+            vx: (Math.random()-0.5)*0.5,
+            vy: -Math.random()*0.8 - 0.2
+          });
+        }
+        return filtered;
+      });
+    }, 100);
+    return () => clearInterval(interval);
+  }, [screen]);
+
+  const addPlayer = () => {
+    if (!newPlayerName.trim() || players.length >= 12) return;
+    const usedColors = players.map(p => p.color);
+    setPlayers(prev => [...prev, {
+      name: newPlayerName.trim(),
+      color: newPlayerColor,
+      position: 0,
+      gifts: []
+    }]);
+    setNewPlayerName("");
+    const availableColors = Object.keys(PIECE_COLORS).filter(c => !usedColors.includes(c) && c !== newPlayerColor);
+    if (availableColors.length > 0) setNewPlayerColor(availableColors[0]);
+  };
+
+  const rollDice = () => {
+    if (rolling || diceValue !== null) return;
+    setRolling(true);
+    let count = 0;
+    const interval = setInterval(() => {
+      setDiceValue(Math.floor(Math.random() * 6) + 1);
+      count++;
+      if (count >= 12) {
+        clearInterval(interval);
+        const final = Math.floor(Math.random() * 6) + 1;
+        setDiceValue(final);
+        setRolling(false);
+        // Move player
+        setPlayers(prev => {
+          const updated = [...prev];
+          const newPos = Math.min(updated[currentPlayer].position + final, 49);
+          updated[currentPlayer] = { ...updated[currentPlayer], position: newPos };
+          return updated;
+        });
+        setLog(prev => [`${players[currentPlayer]?.name} кинула ${final}`, ...prev.slice(0, 9)]);
+        // Show cell modal after brief delay
+        setTimeout(() => {
+          const newPos = Math.min(players[currentPlayer].position + final, 49);
+          const cell = CELLS.find(c => c.id === newPos);
+          if (cell) {
+            setModalCell(cell);
+            if (newPos === 49) setCelebration(true);
+          }
+        }, 800);
+      }
+    }, 80);
+  };
+
+  const closeModal = () => {
+    if (diceValue !== null) {
+      const cell = CELLS.find(c => c.id === players[currentPlayer].position);
+      if (cell) {
+        setPlayers(prev => {
+          const updated = [...prev];
+          const gifts = updated[currentPlayer].gifts || [];
+          if (!gifts.includes(cell.goddess)) {
+            updated[currentPlayer] = { ...updated[currentPlayer], gifts: [...gifts, cell.goddess] };
+          }
+          return updated;
+        });
+      }
+      setCurrentPlayer(prev => (prev + 1) % players.length);
+      setDiceValue(null);
+    }
+    setModalCell(null);
+    setCelebration(false);
+  };
+
+  const getDiceFaces = (n) => {
+    const faces = {
+      1: [[50,50]],
+      2: [[25,25],[75,75]],
+      3: [[25,25],[50,50],[75,75]],
+      4: [[25,25],[75,25],[25,75],[75,75]],
+      5: [[25,25],[75,25],[50,50],[25,75],[75,75]],
+      6: [[25,25],[75,25],[25,50],[75,50],[25,75],[75,75]]
+    };
+    return faces[n] || [];
+  };
+
+  if (screen === "setup") {
+    return (
+      <div style={{
+        minHeight: "100vh",
+        background: "linear-gradient(135deg, #1a0533 0%, #2d0a4e 30%, #1a0533 60%, #0d1b2a 100%)",
+        fontFamily: "'Georgia', serif",
+        color: "#f0d080",
+        padding: "2rem",
+        position: "relative",
+        overflow: "hidden"
+      }}>
+        {/* Decorative stars */}
+        {[...Array(20)].map((_, i) => (
+          <div key={i} style={{
+            position: "absolute",
+            width: Math.random()*3+1 + "px",
+            height: Math.random()*3+1 + "px",
+            background: "#FFD700",
+            borderRadius: "50%",
+            left: Math.random()*100 + "%",
+            top: Math.random()*100 + "%",
+            opacity: 0.4 + Math.random()*0.6,
+            animation: `twinkle ${2+Math.random()*3}s infinite alternate`
+          }} />
+        ))}
+        
+        <style>{`
+          @keyframes twinkle { from{opacity:0.3} to{opacity:1} }
+          @keyframes float { from{transform:translateY(0)} to{transform:translateY(-8px)} }
+          @keyframes glow { from{text-shadow:0 0 10px #FFD700} to{text-shadow:0 0 25px #FFD700,0 0 40px #C8A2C8} }
+          @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+          @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+          .player-card { background:rgba(255,215,0,0.05); border:1px solid rgba(255,215,0,0.2); border-radius:12px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; animation:fadeIn 0.3s ease; }
+          .btn-gold { background:linear-gradient(135deg,#B8860B,#FFD700,#B8860B); color:#1a0533; border:none; border-radius:8px; padding:12px 24px; font-size:15px; font-family:Georgia,serif; font-weight:bold; cursor:pointer; transition:all 0.3s; letter-spacing:1px; }
+          .btn-gold:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,215,0,0.4); }
+          .color-dot { width:24px; height:24px; border-radius:50%; cursor:pointer; border:2px solid transparent; transition:all 0.2s; flex-shrink:0; }
+          .color-dot.selected { border-color:#FFD700; transform:scale(1.2); }
+          input.goddess-input { background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.3); border-radius:8px; padding:10px 14px; color:#f0d080; font-family:Georgia,serif; font-size:15px; outline:none; width:100%; box-sizing:border-box; }
+          input.goddess-input:focus { border-color:#FFD700; background:rgba(255,215,0,0.12); }
+        `}</style>
+        
+        <div style={{ maxWidth: "520px", margin: "0 auto", animation: "fadeIn 0.8s ease" }}>
+          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
+            <div style={{ fontSize: "56px", marginBottom: "8px", animation: "float 3s ease-in-out infinite" }}>⚡</div>
+            <h1 style={{ fontSize: "32px", margin: "0 0 8px", animation: "glow 2s infinite alternate", letterSpacing: "3px" }}>
+              БОГИНІ
+            </h1>
+            <h2 style={{ fontSize: "18px", fontWeight: "normal", margin: 0, color: "#C8A2C8", letterSpacing: "5px", fontStyle: "italic" }}>
+              в кожній жінці
+            </h2>
+            <div style={{ height: "1px", background: "linear-gradient(90deg,transparent,#FFD700,transparent)", margin: "16px 0" }} />
+            <p style={{ color: "#a89060", fontSize: "14px", fontStyle: "italic" }}>
+              Трансформаційна гра • 49 архетипів • Шлях до серця
+            </p>
+          </div>
+
+          {/* Player count info */}
+          <div style={{ background: "rgba(255,215,0,0.05)", border: "1px solid rgba(255,215,0,0.15)", borderRadius: "12px", padding: "20px", marginBottom: "20px" }}>
+            <p style={{ margin: "0 0 12px", color: "#C8A2C8", fontSize: "13px", letterSpacing: "2px", textTransform: "uppercase" }}>
+              Учасниці ({players.length}/12)
+            </p>
+            
+            {players.map((p, i) => (
+              <div key={i} className="player-card">
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <div style={{ width: "20px", height: "20px", borderRadius: "50%", background: PIECE_COLORS[p.color], border: "2px solid rgba(255,215,0,0.4)" }} />
+                  <span style={{ fontSize: "15px" }}>{p.name}</span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <span style={{ fontSize: "12px", color: "#a89060", fontStyle: "italic" }}>{p.color}</span>
+                  <button onClick={() => setPlayers(prev => prev.filter((_, j) => j !== i))} style={{ background: "none", border: "none", color: "#C8A2C8", cursor: "pointer", fontSize: "16px", padding: "2px" }}>✕</button>
+                </div>
+              </div>
+            ))}
+            
+            {players.length < 12 && (
+              <div style={{ marginTop: "12px" }}>
+                <input className="goddess-input" value={newPlayerName} onChange={e => setNewPlayerName(e.target.value)} onKeyDown={e => e.key === "Enter" && addPlayer()} placeholder="Ім'я учасниці..." style={{ marginBottom: "10px" }} />
+                <div style={{ display: "flex", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
+                  {Object.entries(PIECE_COLORS).map(([name, hex]) => (
+                    <div key={name} className={`color-dot ${newPlayerColor === name ? "selected" : ""}`} style={{ background: hex }} onClick={() => setNewPlayerColor(name)} title={name} />
+                  ))}
+                </div>
+                <button className="btn-gold" onClick={addPlayer} style={{ width: "100%" }}>
+                  ✦ Додати учасницю ✦
+                </button>
+              </div>
+            )}
+          </div>
+
+          {players.length >= 2 && (
+            <button className="btn-gold" onClick={() => setScreen("game")} style={{ width: "100%", fontSize: "17px", padding: "16px", letterSpacing: "2px" }}>
+              🌹 Розпочати Шлях Богині 🌹
+            </button>
+          )}
+          {players.length < 2 && (
+            <p style={{ textAlign: "center", color: "#a89060", fontSize: "13px", fontStyle: "italic" }}>
+              Додайте мінімум 2 учасниці для початку гри
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // Game screen
+  const currentP = players[currentPlayer];
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      background: "linear-gradient(135deg, #1a0533 0%, #2d0a4e 30%, #1a0533 60%, #0d1b2a 100%)",
+      fontFamily: "'Georgia', serif",
+      color: "#f0d080",
+      display: "flex",
+      flexDirection: "column",
+      position: "relative",
+      overflow: "hidden"
+    }}>
+      <style>{`
+        @keyframes twinkle { from{opacity:0.2} to{opacity:0.9} }
+        @keyframes float { from{transform:translateY(0)} to{transform:translateY(-6px)} }
+        @keyframes glow { from{text-shadow:0 0 8px #FFD700} to{text-shadow:0 0 20px #FFD700,0 0 35px #C8A2C8} }
+        @keyframes diceRoll { 0%{transform:rotate(0deg) scale(1)} 25%{transform:rotate(15deg) scale(0.9)} 50%{transform:rotate(-10deg) scale(1.1)} 75%{transform:rotate(8deg) scale(0.95)} 100%{transform:rotate(0deg) scale(1)} }
+        @keyframes pieceMove { 0%{transform:scale(1)} 50%{transform:scale(1.4) translateY(-4px)} 100%{transform:scale(1)} }
+        @keyframes particleFade { 0%{opacity:0.8;transform:translateY(0)} 100%{opacity:0;transform:translateY(-30px)} }
+        @keyframes celebrationPulse { 0%{transform:scale(1);opacity:1} 50%{transform:scale(1.05);opacity:0.9} 100%{transform:scale(1);opacity:1} }
+        @keyframes modalSlide { from{opacity:0;transform:translateY(30px) scale(0.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+        @keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
+        .cell-hover:hover { opacity:0.85; cursor:pointer; transform:scale(1.15); transition:all 0.2s; }
+        .btn-gold { background:linear-gradient(135deg,#B8860B,#FFD700,#B8860B); color:#1a0533; border:none; border-radius:8px; padding:10px 20px; font-size:14px; font-family:Georgia,serif; font-weight:bold; cursor:pointer; transition:all 0.3s; letter-spacing:1px; }
+        .btn-gold:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(255,215,0,0.4); }
+        .btn-gold:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+      `}</style>
+
+      {/* Floating particles */}
+      <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 1 }}>
+        {particles.map(p => (
+          <div key={p.id} style={{
+            position: "absolute",
+            left: p.x + "px",
+            top: p.y + "px",
+            width: p.size + "px",
+            height: p.size + "px",
+            borderRadius: "50%",
+            background: p.color,
+            animation: "particleFade 3s forwards",
+            pointerEvents: "none"
+          }} />
+        ))}
+      </div>
+
+      {/* Header */}
+      <div style={{ padding: "12px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid rgba(255,215,0,0.15)", background: "rgba(0,0,0,0.3)", zIndex: 10 }}>
+        <div>
+          <h1 style={{ margin: 0, fontSize: "18px", animation: "glow 2s infinite alternate", letterSpacing: "2px" }}>БОГИНІ</h1>
+          <p style={{ margin: 0, fontSize: "11px", color: "#C8A2C8", letterSpacing: "3px" }}>в кожній жінці</p>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div style={{ textAlign: "right" }}>
+            <p style={{ margin: 0, fontSize: "11px", color: "#a89060" }}>Хід</p>
+            <p style={{ margin: 0, fontSize: "14px", color: PIECE_COLORS[currentP?.color] }}>{currentP?.name}</p>
+          </div>
+          <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: PIECE_COLORS[currentP?.color], border: "2px solid rgba(255,215,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", color: "#1a0533", fontWeight: "bold" }}>
+            {currentP?.name?.[0]}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ display: "flex", flex: 1, overflow: "auto" }}>
+        {/* Board */}
+        <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", minWidth: 0 }}>
+          <div style={{ position: "relative" }}>
+            <svg width="580" height="580" viewBox="0 0 580 580" style={{ display: "block" }}>
+              <defs>
+                <radialGradient id="bgGrad" cx="50%" cy="50%">
+                  <stop offset="0%" stopColor="#3d1f6b" />
+                  <stop offset="100%" stopColor="#0d0320" />
+                </radialGradient>
+                <filter id="goldGlow">
+                  <feGaussianBlur stdDeviation="2" result="blur" />
+                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+
+              {/* Background */}
+              <rect width="580" height="580" fill="url(#bgGrad)" rx="16" />
+              
+              {/* Decorative border */}
+              <rect x="4" y="4" width="572" height="572" fill="none" stroke="#FFD700" strokeWidth="0.5" rx="14" opacity="0.4" />
+              <rect x="8" y="8" width="564" height="564" fill="none" stroke="#C8A2C8" strokeWidth="0.3" rx="12" opacity="0.2" />
+
+              {/* Ring backgrounds */}
+              {[240, 195, 150, 108, 66, 28].reverse().map((r, i) => (
+                <circle key={i} cx={cx} cy={cy} r={r + 20} fill={["#7B241C","#4B0082","#2F4F4F","#1B4F72","#7D6608","#4A235A"][5-i]} opacity="0.25" />
+              ))}
+              
+              {/* Ring dividers */}
+              {[220, 175, 130, 90, 50].map((r, i) => (
+                <circle key={i} cx={cx} cy={cy} r={r} fill="none" stroke="#FFD700" strokeWidth="0.5" opacity="0.2" strokeDasharray="4,8" />
+              ))}
+
+              {/* Cells */}
+              {spiralPos.map(pos => {
+                const cell = CELLS.find(c => c.id === pos.id);
+                if (!cell) return null;
+                const god = GODDESS_DATA[cell.goddess];
+                const isActive = activeCell === pos.id;
+                const isCurrent = players.some(p => p.position === pos.id);
+                const isCenter = pos.id === 49;
+                const r = isCenter ? 20 : 15;
+
+                return (
+                  <g key={pos.id} className="cell-hover" onClick={() => {
+                    setActiveCell(pos.id);
+                    setModalCell(cell);
+                  }} style={{ transition: "all 0.2s" }}>
+                    {isCurrent && <circle cx={pos.x} cy={pos.y} r={r + 5} fill="none" stroke="#FFD700" strokeWidth="1.5" opacity="0.6" />}
+                    {isCenter && <circle cx={pos.x} cy={pos.y} r={r + 8} fill="#FFD700" opacity="0.15" />}
+                    <circle
+                      cx={pos.x} cy={pos.y} r={r}
+                      fill={isCenter ? "#8B0000" : god?.color || "#444"}
+                      stroke={isCenter ? "#FFD700" : "rgba(255,215,0,0.4)"}
+                      strokeWidth={isCenter ? "2" : "0.8"}
+                      opacity={isActive ? 1 : 0.85}
+                    />
+                    <text x={pos.x} y={pos.y + 4} textAnchor="middle" fill="#FFD700" fontSize={isCenter ? "10" : "9"} fontFamily="Georgia" fontWeight="bold">
+                      {isCenter ? "✦" : pos.id}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Player pieces */}
+              {players.map((player, pi) => {
+                if (player.position === 0) return null;
+                const pos = spiralPos.find(p => p.id === player.position);
+                if (!pos) return null;
+                const offset = (pi % 4) * 12 - 18;
+                return (
+                  <g key={pi} style={{ animation: "pieceMove 0.5s ease" }}>
+                    <circle
+                      cx={pos.x + offset * 0.5}
+                      cy={pos.y - 22 + offset * 0.3}
+                      r={8}
+                      fill={PIECE_COLORS[player.color]}
+                      stroke="#FFD700"
+                      strokeWidth="1.5"
+                      filter="url(#goldGlow)"
+                    />
+                    <text
+                      x={pos.x + offset * 0.5}
+                      y={pos.y - 33}
+                      textAnchor="middle"
+                      fill="#FFD700"
+                      fontSize="8"
+                      fontFamily="Georgia"
+                    >
+                      {player.name.slice(0, 4)}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Center decoration */}
+              <text x={cx} y={cy + 35} textAnchor="middle" fill="#FFD700" fontSize="9" fontFamily="Georgia" opacity="0.7" fontStyle="italic">
+                Посвята
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        {/* Side panel */}
+        <div style={{ width: "240px", background: "rgba(0,0,0,0.4)", borderLeft: "1px solid rgba(255,215,0,0.1)", padding: "16px", display: "flex", flexDirection: "column", gap: "16px", overflowY: "auto" }}>
+          
+          {/* Dice */}
+          <div style={{ textAlign: "center" }}>
+            <p style={{ margin: "0 0 10px", fontSize: "11px", color: "#C8A2C8", letterSpacing: "2px", textTransform: "uppercase" }}>Кубик</p>
+            <div style={{
+              width: "70px", height: "70px",
+              background: "linear-gradient(135deg,#2c1a5e,#4a2a8a)",
+              border: "2px solid #FFD700",
+              borderRadius: "12px",
+              margin: "0 auto 12px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              position: "relative",
+              animation: rolling ? "diceRoll 0.08s infinite" : "none",
+              boxShadow: "0 0 15px rgba(255,215,0,0.2)"
+            }}>
+              {diceValue && getDiceFaces(diceValue).map((dot, i) => (
+                <div key={i} style={{
+                  position: "absolute",
+                  width: "10px", height: "10px",
+                  borderRadius: "50%",
+                  background: "#FFD700",
+                  left: dot[0] + "%", top: dot[1] + "%",
+                  transform: "translate(-50%,-50%)",
+                  boxShadow: "0 0 6px #FFD700"
+                }} />
+              ))}
+              {!diceValue && <span style={{ color: "#a89060", fontSize: "24px" }}>✦</span>}
+            </div>
+            <button
+              className="btn-gold"
+              onClick={rollDice}
+              disabled={rolling || diceValue !== null}
+              style={{ width: "100%", fontSize: "13px" }}
+            >
+              {rolling ? "🎲 ..." : diceValue ? `Випало ${diceValue}` : "🎲 Кинути кубик"}
+            </button>
+          </div>
+
+          {/* Players */}
+          <div>
+            <p style={{ margin: "0 0 10px", fontSize: "11px", color: "#C8A2C8", letterSpacing: "2px", textTransform: "uppercase" }}>Учасниці</p>
+            {players.map((p, i) => {
+              const cell = CELLS.find(c => c.id === p.position);
+              return (
+                <div key={i} style={{
+                  background: i === currentPlayer ? "rgba(255,215,0,0.08)" : "rgba(255,255,255,0.02)",
+                  border: `1px solid ${i === currentPlayer ? "rgba(255,215,0,0.3)" : "rgba(255,215,0,0.07)"}`,
+                  borderRadius: "8px",
+                  padding: "8px 10px",
+                  marginBottom: "6px"
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "3px" }}>
+                    <div style={{ width: "12px", height: "12px", borderRadius: "50%", background: PIECE_COLORS[p.color], flexShrink: 0 }} />
+                    <span style={{ fontSize: "13px", color: i === currentPlayer ? "#FFD700" : "#d4a870" }}>{p.name}</span>
+                  </div>
+                  <p style={{ margin: 0, fontSize: "10px", color: "#a89060", paddingLeft: "20px" }}>
+                    {p.position > 0 ? `Кл. ${p.position}: ${cell?.name || ""}` : "На старті"}
+                  </p>
+                  {p.gifts?.length > 0 && (
+                    <p style={{ margin: "2px 0 0", fontSize: "9px", color: "#C8A2C8", paddingLeft: "20px" }}>
+                      Дари: {p.gifts.slice(0,3).join(", ")}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Log */}
+          {log.length > 0 && (
+            <div>
+              <p style={{ margin: "0 0 8px", fontSize: "11px", color: "#C8A2C8", letterSpacing: "2px", textTransform: "uppercase" }}>Журнал</p>
+              {log.map((entry, i) => (
+                <p key={i} style={{ margin: "0 0 4px", fontSize: "11px", color: "#a89060", fontStyle: "italic", opacity: 1 - i * 0.08 }}>
+                  • {entry}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Cell Modal */}
+      {modalCell && (
+        <div style={{
+          position: "fixed", inset: 0,
+          background: "rgba(10,2,30,0.85)",
+          display: "flex", alignItems: "center", justifyContent: "center",
+          zIndex: 100,
+          backdropFilter: "blur(4px)"
+        }} onClick={e => e.target === e.currentTarget && closeModal()}>
+          <div style={{
+            background: "linear-gradient(135deg,#1e0a3c,#2d1460,#1e0a3c)",
+            border: "1px solid rgba(255,215,0,0.4)",
+            borderRadius: "20px",
+            padding: "32px",
+            maxWidth: "440px",
+            width: "90%",
+            animation: "modalSlide 0.4s ease",
+            boxShadow: "0 0 60px rgba(200,162,200,0.2)",
+            position: "relative"
+          }}>
+            {celebration && (
+              <div style={{ position: "absolute", inset: 0, borderRadius: "20px", background: "radial-gradient(circle,rgba(255,215,0,0.1),transparent)", animation: "celebrationPulse 2s infinite" }} />
+            )}
+            
+            {/* Goddess info */}
+            {(() => {
+              const god = GODDESS_DATA[modalCell.goddess];
+              return (
+                <>
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
+                    <div style={{ width: "50px", height: "50px", borderRadius: "50%", background: god?.color || "#444", border: "2px solid #FFD700", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", flexShrink: 0 }}>
+                      ✦
+                    </div>
+                    <div>
+                      <p style={{ margin: 0, fontSize: "11px", color: "#C8A2C8", letterSpacing: "3px" }}>КЛІТИНКА {modalCell.id}</p>
+                      <h3 style={{ margin: "4px 0 0", fontSize: "20px", animation: "glow 2s infinite alternate" }}>{modalCell.name}</h3>
+                    </div>
+                  </div>
+
+                  <div style={{ borderTop: "1px solid rgba(255,215,0,0.2)", paddingTop: "16px", marginBottom: "16px" }}>
+                    <p style={{ margin: "0 0 4px", fontSize: "11px", color: "#C8A2C8", letterSpacing: "2px" }}>БОГИНЯ</p>
+                    <p style={{ margin: "0 0 8px", fontSize: "18px", color: "#FFD700" }}>{modalCell.goddess}</p>
+                    {god && <p style={{ margin: 0, fontSize: "13px", color: "#a89060", fontStyle: "italic" }}>{god.description}</p>}
+                  </div>
+
+                  <div style={{ background: "rgba(255,215,0,0.05)", border: "1px solid rgba(255,215,0,0.15)", borderRadius: "10px", padding: "16px", marginBottom: "16px" }}>
+                    <p style={{ margin: "0 0 8px", fontSize: "11px", color: "#C8A2C8", letterSpacing: "2px" }}>✦ ПИТАННЯ ДЛЯ РОЗДУМУ</p>
+                    <p style={{ margin: 0, fontSize: "15px", lineHeight: "1.6", color: "#f0d080", fontStyle: "italic" }}>
+                      "{modalCell.question}"
+                    </p>
+                  </div>
+
+                  {god && (
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "16px" }}>
+                      <div style={{ background: "rgba(200,162,200,0.05)", border: "1px solid rgba(200,162,200,0.15)", borderRadius: "8px", padding: "10px" }}>
+                        <p style={{ margin: "0 0 4px", fontSize: "10px", color: "#C8A2C8", letterSpacing: "1px" }}>ДАР</p>
+                        <p style={{ margin: 0, fontSize: "12px", color: "#d4a870" }}>{god.gift}</p>
+                      </div>
+                      <div style={{ background: "rgba(100,0,100,0.1)", border: "1px solid rgba(150,50,150,0.2)", borderRadius: "8px", padding: "10px" }}>
+                        <p style={{ margin: "0 0 4px", fontSize: "10px", color: "#C8A2C8", letterSpacing: "1px" }}>ТІНЬ</p>
+                        <p style={{ margin: 0, fontSize: "12px", color: "#d4a870" }}>{god.shadow}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {god && (
+                    <div style={{ background: "rgba(255,215,0,0.04)", border: "1px solid rgba(255,215,0,0.1)", borderRadius: "8px", padding: "12px", marginBottom: "16px" }}>
+                      <p style={{ margin: "0 0 4px", fontSize: "10px", color: "#C8A2C8", letterSpacing: "1px" }}>✨ АФІРМАЦІЯ</p>
+                      <p style={{ margin: "0 0 8px", fontSize: "13px", color: "#FFD700", fontStyle: "italic" }}>"{god.affirmation}"</p>
+                      <p style={{ margin: "0 0 4px", fontSize: "10px", color: "#C8A2C8", letterSpacing: "1px" }}>🌿 ПРАКТИКА</p>
+                      <p style={{ margin: 0, fontSize: "12px", color: "#d4a870" }}>{god.practice}</p>
+                    </div>
+                  )}
+
+                  {celebration && (
+                    <div style={{ textAlign: "center", marginBottom: "16px", animation: "glow 1s infinite alternate" }}>
+                      <p style={{ fontSize: "24px", margin: "0 0 8px" }}>🌹 ✦ 🌹</p>
+                      <p style={{ fontSize: "16px", color: "#FFD700", fontWeight: "bold" }}>
+                        ПОСВЯТА БОГИНІ ВІДБУЛАСЯ!
+                      </p>
+                      <p style={{ fontSize: "13px", color: "#C8A2C8", fontStyle: "italic" }}>
+                        {currentP?.name} пройшла шлях трансформації
+                      </p>
+                    </div>
+                  )}
+
+                  <button className="btn-gold" onClick={closeModal} style={{ width: "100%", fontSize: "14px", padding: "12px" }}>
+                    {diceValue ? "✦ Підтвердити хід ✦" : "✦ Закрити ✦"}
+                  </button>
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
